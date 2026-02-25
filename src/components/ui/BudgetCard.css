@@ -1,0 +1,181 @@
+/* ─── Budget Card ─── */
+.budget-card {
+    background: var(--surface);
+    border-radius: var(--r-card);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: box-shadow var(--ease), transform var(--ease);
+    animation: spring-in 0.5s var(--spring) both;
+    opacity: 0;
+}
+
+.budget-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-5px);
+}
+
+@media (hover: none) {
+    .budget-card:hover {
+        transform: none;
+        box-shadow: var(--shadow-md);
+    }
+}
+
+/* Top accent strip */
+.budget-card-accent {
+    height: 3px;
+    width: 100%;
+}
+
+.budget-card-body {
+    padding: var(--sp-5);
+}
+
+/* Header */
+.budget-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-4);
+}
+
+.budget-card-cat {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-width: 0;
+}
+
+.budget-cat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.07);
+    flex-shrink: 0;
+}
+
+.budget-cat-name {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+.budget-cat-sub {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    text-transform: capitalize;
+}
+
+/* Radial ring SVG */
+.budget-ring {
+    flex-shrink: 0;
+}
+
+.budget-ring-fill {
+    transition: stroke-dasharray 1s var(--ease-out-quart);
+}
+
+/* Progress track */
+.budget-progress-track {
+    height: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: var(--r-full);
+    overflow: hidden;
+    margin-bottom: var(--sp-3);
+}
+
+.budget-progress-fill {
+    height: 100%;
+    border-radius: var(--r-full);
+    width: 0%;
+    transition: width 0.9s var(--ease-out-quart);
+}
+
+/* Shimmer for warn state */
+.budget-progress-fill.shimmer {
+    background: linear-gradient(90deg,
+            var(--yellow) 0%,
+            #FFD06B 50%,
+            var(--yellow) 100%) !important;
+    background-size: 200% 100% !important;
+    animation: shimmer-slide 1.8s infinite linear !important;
+}
+
+/* Budget over — pulse on track */
+.budget-card.is-over .budget-progress-track {
+    animation: glow-pulse 1.5s ease-in-out infinite;
+}
+
+/* Amounts */
+.budget-amounts {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: var(--sp-1);
+}
+
+.budget-spent {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.budget-spent-label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+.budget-remaining {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+}
+
+.budget-check {
+    color: var(--green);
+}
+
+.budget-remain-text {
+    text-align: right;
+}
+
+.budget-remain-val {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+}
+
+.budget-remain-val.ok {
+    color: var(--green);
+}
+
+.budget-remain-val.warn {
+    color: var(--yellow);
+}
+
+.budget-remain-val.over {
+    color: var(--red);
+}
+
+.budget-remain-label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+.budget-limit-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: var(--sp-2);
+}

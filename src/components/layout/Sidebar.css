@@ -1,0 +1,271 @@
+/* ─── Sidebar ─── */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-bg-2) 100%);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow: hidden;
+}
+
+/* ─── Logo ─── */
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 26px 20px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+}
+
+.sidebar-logo-img-wrap {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-logo-img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(46, 204, 113, 0.3));
+}
+
+.sidebar-logo-text {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.025em;
+}
+
+/* ─── Nav ─── */
+.sidebar-nav {
+    flex: 1;
+    padding: var(--sp-5) var(--sp-3);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-nav-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.25);
+    padding: 0 var(--sp-3);
+    margin-bottom: var(--sp-2);
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: 11px var(--sp-3);
+    border-radius: var(--r-md);
+    color: var(--sidebar-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all var(--ease);
+    margin-bottom: 2px;
+    position: relative;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+}
+
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.88);
+    transform: translateX(2px);
+}
+
+.sidebar-link.active {
+    background: var(--sidebar-active);
+    color: var(--sidebar-active-text);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(46, 204, 113, 0.18);
+}
+
+.sidebar-link-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    flex-shrink: 0;
+    opacity: 0.5;
+    transition: opacity var(--ease);
+}
+
+.sidebar-link:hover .sidebar-link-icon {
+    opacity: 0.8;
+}
+
+.sidebar-link.active .sidebar-link-icon {
+    opacity: 1;
+}
+
+.sidebar-link-label {
+    flex: 1;
+}
+
+/* ─── Footer ─── */
+.sidebar-footer {
+    padding: var(--sp-3);
+    flex-shrink: 0;
+}
+
+.sidebar-sep {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07) 30%, rgba(255, 255, 255, 0.07) 70%, transparent);
+    margin: var(--sp-3) 0;
+}
+
+/* Upgrade card */
+.sidebar-upgrade {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-3);
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.12) 0%, rgba(52, 152, 219, 0.06) 100%);
+    border: 1px solid rgba(46, 204, 113, 0.18);
+    cursor: pointer;
+    transition: all var(--ease);
+    margin-bottom: var(--sp-3);
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-upgrade::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.04) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+    transition: background-position 0.5s ease;
+}
+
+.sidebar-upgrade:hover::before {
+    background-position: 100% 100%;
+}
+
+.sidebar-upgrade:hover {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.18) 0%, rgba(52, 152, 219, 0.1) 100%);
+    border-color: rgba(46, 204, 113, 0.3);
+}
+
+.sidebar-upgrade-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--r-sm);
+    background: rgba(46, 204, 113, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    flex-shrink: 0;
+}
+
+.sidebar-upgrade-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+    margin-bottom: 3px;
+}
+
+.sidebar-upgrade-sub {
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* User row */
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    transition: background var(--ease);
+}
+
+.sidebar-user:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.sidebar-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 0.02em;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-user-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+.sidebar-user-email {
+    font-size: 0.67rem;
+    color: rgba(255, 255, 255, 0.35);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+.sidebar-logout {
+    color: rgba(255, 255, 255, 0.28);
+    display: flex;
+    align-items: center;
+    padding: var(--sp-1);
+    border-radius: var(--r-xs);
+    transition: all var(--ease);
+    flex-shrink: 0;
+}
+
+.sidebar-logout:hover {
+    color: var(--red);
+    background: rgba(231, 76, 60, 0.12);
+}
+
+/* Desktop only */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+}

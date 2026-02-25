@@ -1,0 +1,285 @@
+/* ─── Accounts Page ─── */
+
+/* Banner */
+.accounts-banner {
+    background: linear-gradient(135deg, #131E30 0%, #1A2D48 55%, #0F1C2C 100%);
+    border-radius: var(--r-xl);
+    padding: var(--sp-7) var(--sp-8);
+    margin-bottom: var(--sp-6);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(15, 25, 50, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    animation: spring-in 0.5s var(--spring) both;
+}
+
+.accounts-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+}
+
+.accounts-blob-1 {
+    width: 220px;
+    height: 220px;
+    background: rgba(46, 204, 113, 0.09);
+    top: -60px;
+    right: 60px;
+    animation: float-y 9s ease-in-out infinite;
+}
+
+.accounts-blob-2 {
+    width: 160px;
+    height: 160px;
+    background: rgba(52, 152, 219, 0.07);
+    bottom: -40px;
+    left: 80px;
+    animation: float-y 11s ease-in-out infinite reverse;
+}
+
+.accounts-banner-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--sp-8);
+}
+
+/* Net Worth */
+.accounts-networth-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--sp-2);
+}
+
+.accounts-networth-val {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 900;
+    color: white;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.accounts-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: var(--sp-2);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--green);
+    background: rgba(46, 204, 113, 0.14);
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    padding: 4px 10px;
+    border-radius: var(--r-full);
+}
+
+/* Sparkline */
+.accounts-banner-chart {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Summary */
+.accounts-banner-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+}
+
+.accounts-summary-item {
+    text-align: right;
+}
+
+.accounts-summary-label {
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 4px;
+}
+
+.accounts-summary-val {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.accounts-summary-val.assets {
+    color: var(--green);
+}
+
+.accounts-summary-val.debt {
+    color: #F1948A;
+}
+
+.accounts-summary-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Accounts Grid ── */
+.accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--sp-5);
+}
+
+/* Account Card */
+.account-card {
+    background: var(--surface);
+    border-radius: var(--r-card);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    display: flex;
+    transition: box-shadow var(--ease), transform var(--ease);
+    animation: spring-in 0.5s var(--spring) both;
+}
+
+.account-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-5px);
+}
+
+@media (hover: none) {
+    .account-card:hover {
+        transform: none;
+    }
+}
+
+/* Left accent bar */
+.account-left-bar {
+    width: 4px;
+    background: var(--acct-color);
+    flex-shrink: 0;
+}
+
+.account-card-inner {
+    flex: 1;
+    padding: var(--sp-5) var(--sp-5) var(--sp-5) var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+}
+
+/* Top row */
+.account-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.account-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+.account-type-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--r-full);
+    letter-spacing: 0.03em;
+}
+
+/* Names */
+.account-institution {
+    font-size: var(--type-meta);
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.account-name {
+    font-size: var(--type-2);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+/* Balance */
+.account-balance-label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+.account-balance {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+}
+
+.account-balance.debt {
+    color: var(--red);
+}
+
+/* Account number */
+.account-number {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    font-size: 0.78rem;
+    margin-top: auto;
+    padding-top: var(--sp-2);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.account-number-masked {
+    color: var(--text-muted);
+    opacity: 0.5;
+    letter-spacing: 0.2em;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.account-number-last {
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.12em;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .accounts-banner-inner {
+        grid-template-columns: 1fr;
+        gap: var(--sp-5);
+    }
+
+    .accounts-banner-summary {
+        justify-content: flex-start;
+    }
+
+    .accounts-summary-item {
+        text-align: left;
+    }
+
+    .accounts-banner-chart {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .accounts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .accounts-banner {
+        padding: var(--sp-5);
+    }
+}

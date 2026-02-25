@@ -1,0 +1,227 @@
+/* ─── Reports Page ─── */
+
+/* Period selector */
+.reports-period {
+    display: flex;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-full);
+    padding: 3px;
+    gap: 2px;
+    box-shadow: var(--shadow-sm);
+}
+
+.reports-period-btn {
+    padding: 6px 16px;
+    border-radius: var(--r-full);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all var(--ease);
+}
+
+.reports-period-btn:hover {
+    color: var(--text);
+}
+
+.reports-period-btn.active {
+    background: var(--green);
+    color: white;
+    box-shadow: var(--shadow-green-sm);
+}
+
+/* ── YTD Cards ── */
+.reports-ytd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-6);
+}
+
+.reports-ytd-card {
+    padding: 0;
+    animation: spring-in 0.5s var(--spring) both;
+    opacity: 0;
+}
+
+.reports-ytd-accent {
+    height: 3px;
+}
+
+.reports-ytd-body {
+    padding: var(--sp-5);
+}
+
+.reports-ytd-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-4);
+}
+
+.reports-ytd-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+.reports-ytd-trend {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: var(--green-light);
+    padding: 3px 8px;
+    border-radius: var(--r-full);
+}
+
+.reports-ytd-val {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: var(--sp-1);
+}
+
+.reports-ytd-label {
+    font-size: var(--type-3);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* ── Charts Row ── */
+.reports-charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-6);
+}
+
+.reports-bar-card,
+.reports-area-card {
+    padding: 0;
+}
+
+/* ── Category Table ── */
+.reports-cat-card {
+    padding: 0;
+}
+
+.reports-cat-list {
+    padding: var(--sp-2) var(--sp-6) var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.reports-cat-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 90px 44px;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: var(--sp-3) var(--sp-3);
+    border-radius: var(--r-sm);
+    transition: background var(--ease);
+    animation: fadeInUp 0.4s ease both;
+    opacity: 0;
+}
+
+.reports-cat-row:hover {
+    background: var(--surface-2);
+}
+
+.reports-cat-row.is-top {
+    background: var(--surface-2);
+}
+
+.reports-cat-info {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-width: 0;
+}
+
+.reports-cat-bar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.reports-cat-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Bar */
+.reports-cat-bar-wrap {
+    flex: 1;
+}
+
+.reports-cat-track {
+    height: 8px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: var(--r-full);
+    overflow: hidden;
+}
+
+.reports-cat-fill {
+    height: 100%;
+    border-radius: var(--r-full);
+    width: 0%;
+    transition: width 0.9s var(--ease-out-quart);
+}
+
+.reports-cat-val {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.reports-cat-pct {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .reports-ytd-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reports-charts-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .reports-ytd-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--sp-3);
+    }
+
+    .reports-cat-row {
+        grid-template-columns: 120px 1fr 72px;
+    }
+
+    .reports-cat-pct {
+        display: none;
+    }
+
+    .reports-period {
+        flex-wrap: wrap;
+    }
+}

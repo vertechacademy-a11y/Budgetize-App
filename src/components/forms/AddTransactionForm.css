@@ -1,0 +1,152 @@
+/* ─── Add Transaction Form ───────────────────
+   Full form layout with type toggle and
+   compact field grid.
+   ──────────────────────────────────────────── */
+
+/* Type toggle — Expense / Income pill */
+.tx-type-toggle {
+    display: flex;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-full, 9999px);
+    padding: 3px;
+    margin-bottom: 20px;
+}
+
+.tx-type-btn {
+    flex: 1;
+    height: 38px;
+    border: none;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.22s, color 0.22s, box-shadow 0.22s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.tx-type-btn:active {
+    transform: scale(0.97);
+}
+
+.tx-type-btn.active.expense {
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(231, 76, 60, 0.35);
+}
+
+.tx-type-btn.active.income {
+    background: var(--green);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(46, 204, 113, 0.35);
+}
+
+/* Two-column field row */
+.tx-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Account select arrow */
+.form-select-wrap {
+    position: relative;
+}
+
+.form-select-wrap select.form-input {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.form-select-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Loading spinner inside button */
+@keyframes btn-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.btn-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: btn-spin 0.65s linear infinite;
+    flex-shrink: 0;
+}
+
+/* Success bounce */
+@keyframes btn-success-bounce {
+    0% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.1);
+    }
+
+    65% {
+        transform: scale(0.94);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.btn.btn-success-state {
+    background: var(--green-mid) !important;
+    animation: btn-success-bounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Section label */
+.form-section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 20px 0 10px;
+}
+
+/* Currency input prefix */
+.currency-input-wrap {
+    position: relative;
+}
+
+.currency-prefix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+.currency-prefix+.form-input {
+    padding-left: 28px;
+}
+
+@media (max-width: 480px) {
+    .tx-form-row {
+        grid-template-columns: 1fr;
+    }
+}

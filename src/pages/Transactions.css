@@ -1,0 +1,72 @@
+/* ─── Transactions Page ─── */
+.tx-search-wrap {
+    max-width: 480px;
+    margin-bottom: var(--sp-5);
+}
+
+.tx-search {
+    border-radius: var(--r-full);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    height: 44px;
+}
+
+/* ── Category chips ── */
+.tx-filters {
+    display: flex;
+    gap: var(--sp-2);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: var(--sp-3);
+    margin-bottom: var(--sp-5);
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.tx-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.tx-filter-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 7px 16px;
+    border-radius: var(--r-full);
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: all var(--ease);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+}
+
+.tx-filter-chip:hover {
+    border-color: var(--chip-color, var(--green));
+    color: var(--chip-color, var(--green));
+    background: var(--chip-bg, var(--green-light));
+}
+
+.tx-filter-chip.active {
+    background: var(--chip-bg, var(--green-light));
+    border-color: var(--chip-color, var(--green));
+    color: var(--chip-color, var(--green));
+    box-shadow: var(--shadow-md);
+}
+
+/* all chip */
+.tx-filter-chip:first-child.active {
+    background: var(--green-light);
+    border-color: var(--green);
+    color: var(--green-dark);
+    --chip-color: var(--green);
+    --chip-bg: var(--green-light);
+}
+
+/* ── Transaction Card ── */
+.tx-card {
+    padding: 0;
+}

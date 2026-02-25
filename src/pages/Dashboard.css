@@ -1,0 +1,292 @@
+/* ─── Dashboard Header ─── */
+.dashboard-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-6);
+    flex-wrap: wrap;
+}
+
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    flex-shrink: 0;
+}
+
+.dash-notif-btn {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: all var(--ease);
+    box-shadow: var(--shadow-sm);
+}
+
+.dash-notif-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--green);
+    color: var(--green);
+    box-shadow: var(--shadow-md);
+}
+
+.dash-notif-dot {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--surface);
+}
+
+/* ─── Stats Grid ─── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-6);
+}
+
+/* ─── Charts Row ─── */
+.charts-row {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-6);
+}
+
+.chart-card,
+.donut-card {
+    padding: 0;
+}
+
+.chart-body {
+    padding: var(--sp-2) var(--sp-5) var(--sp-4);
+}
+
+/* Chart legend */
+.chart-legend {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-5);
+    padding: var(--sp-3) var(--sp-6) var(--sp-5);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.chart-legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.chart-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+/* ─── Donut Chart ─── */
+.donut-chart-wrap {
+    position: relative;
+    padding: 0 var(--sp-5) var(--sp-3);
+}
+
+.donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.donut-center-amount {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.donut-center-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 3px;
+}
+
+.donut-legend {
+    padding: 0 var(--sp-6) var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+}
+
+.donut-legend-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: 0.78rem;
+}
+
+.donut-legend-bar {
+    width: 12px;
+    height: 3px;
+    border-radius: var(--r-full);
+    flex-shrink: 0;
+}
+
+.donut-legend-name {
+    flex: 1;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.donut-legend-value {
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ─── Bottom Row ─── */
+.bottom-row {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: var(--sp-5);
+}
+
+/* Budget Health */
+.budget-health-card,
+.recent-tx-card {
+    padding: 0;
+}
+
+.budget-mini-list {
+    padding: var(--sp-2) var(--sp-6) var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+}
+
+.budget-mini-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.budget-mini-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 4px 10px;
+    border-radius: var(--r-full);
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+.budget-mini-pct {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.budget-mini-pct.warn {
+    color: var(--yellow);
+}
+
+.budget-mini-pct.over {
+    color: var(--red);
+}
+
+.budget-mini-amounts {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-top: var(--sp-2);
+}
+
+/* Shimmer for near-full bars */
+.progress-fill.shimmer {
+    background: linear-gradient(90deg,
+            var(--yellow) 0%,
+            #FFD06B 50%,
+            var(--yellow) 100%);
+    background-size: 200% 100%;
+    animation: shimmer-slide 1.8s infinite linear;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1300px) {
+    .bottom-row {
+        grid-template-columns: 320px 1fr;
+    }
+}
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+
+    .donut-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+
+    .donut-legend {
+        padding-top: 0;
+    }
+
+    .bottom-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        gap: var(--sp-3);
+    }
+
+    .dashboard-actions .btn-primary span {
+        display: none;
+    }
+
+    .charts-row {
+        gap: var(--sp-4);
+    }
+
+    .donut-card {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-row {
+        gap: var(--sp-4);
+    }
+}
+
+@media (max-width: 540px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--sp-3);
+    }
+}

@@ -1,0 +1,113 @@
+/* ─── Stat Card ─── */
+.stat-card {
+    background: var(--surface);
+    border-radius: var(--r-card);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    /* Spring-in animation */
+    animation: spring-in 0.55s var(--spring) both;
+    opacity: 0;
+    transition: box-shadow var(--ease), transform var(--ease);
+    position: relative;
+}
+
+.stat-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-5px);
+}
+
+@media (hover: none) {
+    .stat-card:hover {
+        transform: none;
+        box-shadow: var(--shadow-md);
+    }
+}
+
+/* Top colored accent bar */
+.stat-card-accent {
+    height: 3px;
+    width: 100%;
+}
+
+.stat-card-body {
+    padding: var(--sp-5) var(--sp-5) var(--sp-4);
+}
+
+/* Top row */
+.stat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-4);
+}
+
+/* Icon — 48px pill */
+.stat-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Trend badge */
+.stat-card-trend {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--r-full);
+}
+
+.stat-card-trend.up {
+    background: var(--green-light);
+    color: var(--green-dark);
+}
+
+.stat-card-trend.down {
+    background: var(--red-light);
+    color: var(--red);
+}
+
+/* Value — Level 1 typography */
+.stat-card-value {
+    font-size: clamp(1.4rem, 2vw, 1.65rem);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin-bottom: var(--sp-1);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Label — Level 3 typography */
+.stat-card-label {
+    font-size: var(--type-3);
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.stat-card-trend-label {
+    font-size: var(--type-meta);
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* Sparkline */
+.stat-card-spark {
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.sparkline {
+    display: block;
+    overflow: visible;
+}

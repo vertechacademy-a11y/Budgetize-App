@@ -1,0 +1,163 @@
+/* ─── BottomSheet ────────────────────────────
+   Mobile-first slide-up overlay.
+   Shown only on ≤768px.
+   ──────────────────────────────────────────── */
+
+/* Backdrop */
+.sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 16, 30, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: var(--z-sheet);
+    display: none;
+    /* mobile-only */
+    align-items: flex-end;
+    justify-content: center;
+
+    animation: sheet-fade-in 0.2s ease both;
+}
+
+@keyframes sheet-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.sheet-backdrop.closing {
+    animation: sheet-fade-out 0.22s ease both;
+}
+
+@keyframes sheet-fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* Panel */
+.sheet-panel {
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -8px 40px rgba(10, 16, 30, 0.18);
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    animation: sheet-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sheet-up {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+.sheet-panel.closing {
+    animation: sheet-down 0.22s ease both;
+}
+
+@keyframes sheet-down {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(100%);
+    }
+}
+
+/* Drag Handle */
+.sheet-handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border);
+    margin: 12px auto 4px;
+    flex-shrink: 0;
+}
+
+/* Header */
+.sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 20px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+}
+
+.sheet-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.sheet-close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.sheet-close-btn:hover {
+    background: var(--border);
+    transform: scale(1.08);
+}
+
+/* Body */
+.sheet-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    /* Extra padding for iPhone home indicator */
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+.sheet-body::-webkit-scrollbar {
+    display: none;
+}
+
+/* Footer */
+.sheet-footer {
+    padding: 12px 20px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sheet-footer .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Show ONLY on mobile */
+@media (max-width: 768px) {
+    .sheet-backdrop {
+        display: flex;
+    }
+}

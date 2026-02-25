@@ -1,0 +1,223 @@
+/* ─── Budgets Page ─── */
+.budgets-page {}
+
+/* Dark Banner */
+.budgets-banner {
+    background: linear-gradient(135deg, #131E30 0%, #1A2D48 60%, #0F1C2C 100%);
+    border-radius: var(--r-xl);
+    padding: var(--sp-7) var(--sp-8);
+    margin-bottom: var(--sp-6);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(15, 25, 50, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    animation: spring-in 0.5s var(--spring) both;
+}
+
+.budgets-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+}
+
+.budgets-blob-1 {
+    width: 240px;
+    height: 240px;
+    background: rgba(46, 204, 113, 0.10);
+    top: -60px;
+    right: 40px;
+    animation: float-y 8s ease-in-out infinite;
+}
+
+.budgets-blob-2 {
+    width: 180px;
+    height: 180px;
+    background: rgba(52, 152, 219, 0.07);
+    bottom: -60px;
+    left: 60px;
+    animation: float-y 10s ease-in-out infinite reverse;
+}
+
+.budgets-banner-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    flex-wrap: wrap;
+}
+
+/* Donut */
+.budgets-donut-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.budgets-donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.budgets-donut-pct {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.budgets-donut-label {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 600;
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Stats */
+.budgets-banner-stats {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex: 1;
+}
+
+.budgets-stat {
+    flex: 1;
+    padding: 0 var(--sp-6);
+}
+
+.budgets-stat:first-child {
+    padding-left: 0;
+}
+
+.budgets-stat:last-child {
+    padding-right: 0;
+}
+
+.budgets-stat-val {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.budgets-stat-val.over {
+    color: var(--red);
+}
+
+.budgets-stat-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 500;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.budgets-stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+/* Warnings */
+.budgets-banner-warnings {
+    display: flex;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: var(--sp-3);
+}
+
+.budgets-warn-chip {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--r-full);
+}
+
+.budgets-warn-chip.over {
+    background: rgba(231, 76, 60, 0.2);
+    color: #F1948A;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.budgets-warn-chip.warn {
+    background: rgba(243, 156, 18, 0.2);
+    color: #F7DC6F;
+    border: 1px solid rgba(243, 156, 18, 0.3);
+}
+
+/* Overall progress bar */
+.budgets-overall-bar-wrap {
+    width: 100%;
+    margin-top: var(--sp-4);
+}
+
+.budgets-overall-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--r-full);
+    overflow: hidden;
+    margin-bottom: var(--sp-2);
+}
+
+.budgets-overall-fill {
+    height: 100%;
+    border-radius: var(--r-full);
+    background: linear-gradient(90deg, var(--green), #A9DFBF);
+    transition: width 1.2s var(--ease-out-quart);
+}
+
+.budgets-overall-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ── Grid ── */
+.budgets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--sp-5);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .budgets-banner-inner {
+        gap: var(--sp-5);
+    }
+
+    .budgets-banner-stats {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .budgets-banner {
+        padding: var(--sp-5);
+    }
+
+    .budgets-donut-wrap {
+        display: none;
+    }
+
+    .budgets-stat {
+        padding: 0 var(--sp-4);
+    }
+
+    .budgets-stat-val {
+        font-size: 1.1rem;
+    }
+
+    .budgets-grid {
+        grid-template-columns: 1fr;
+    }
+}
