@@ -1,6 +1,7 @@
 import './Settings.css';
 import { useState } from 'react';
-import { User, Bell, CreditCard, Lock, Globe, Trash2, ChevronRight, Camera, Check } from 'lucide-react';
+import { Download, User, Bell, CreditCard, Lock, Globe, Trash2, ChevronRight, Camera, Check } from 'lucide-react';
+import { useData } from '../context/DataContext';
 
 const navItems = [
     { id: 'profile', icon: User, label: 'Profile' },
@@ -25,6 +26,7 @@ function Toggle({ on, onToggle }) {
 }
 
 export default function Settings() {
+    const { currency, setCurrency, theme, setTheme, userData, setUserData, wipeAllData, transactions, budgets } = useData();
     const [active, setActive] = useState('profile');
     const [saved, setSaved] = useState(false);
     const [toggles, setToggles] = useState({
@@ -37,6 +39,23 @@ export default function Settings() {
     const handleSave = () => {
         setSaved(true);
         setTimeout(() => setSaved(false), 2000);
+    };
+
+    const handleExport = () => {
+        const payload = JSON.stringify({ transactions, budgets, userData }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `budgetize_export_${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    };
+
+    const handleWipe = () => {
+        if (window.confirm("Are you sure you want to permanently delete all transactions and budgets? This cannot be undone.")) {
+            wipeAllData();
+        }
     };
 
     return (
@@ -74,35 +93,38 @@ export default function Settings() {
                             <div className="settings-avatar-row">
                                 {/* Gradient avatar ring */}
                                 <div className="settings-avatar-ring">
-                                    <div className="settings-avatar-inner">AJ</div>
+                                    <div className="settings-avatar-inner">
+                                        {userData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
+                                    </div>
                                     <button className="settings-avatar-edit" aria-label="Change photo">
                                         <Camera size={12} />
                                     </button>
                                 </div>
                                 <div>
-                                    <p className="settings-avatar-name">Alex Johnson</p>
-                                    <p className="settings-avatar-sub">alex@budgetize.app · Member since Jan 2024</p>
+                                    <p className="settings-avatar-name">{userData.name}</p>
+                                    <p className="settings-avatar-sub">{userData.email} · Local Account</p>
                                 </div>
                             </div>
 
                             <div className="settings-form">
                                 <div className="settings-form-row">
-                                    <div className="settings-field">
-                                        <label className="settings-label">First Name</label>
-                                        <input className="input settings-input" defaultValue="Alex" />
-                                    </div>
-                                    <div className="settings-field">
-                                        <label className="settings-label">Last Name</label>
-                                        <input className="input settings-input" defaultValue="Johnson" />
+                                    <div className="settings-field" style={{ flex: 1 }}>
+                                        <label className="settings-label">Full Name</label>
+                                        <input
+                                            className="input settings-input"
+                                            value={userData.name}
+                                            onChange={(e) => setUserData({ ...userData, name: e.target.value })}
+                                        />
                                     </div>
                                 </div>
                                 <div className="settings-field">
                                     <label className="settings-label">Email Address</label>
-                                    <input className="input settings-input" type="email" defaultValue="alex@budgetize.app" />
-                                </div>
-                                <div className="settings-field">
-                                    <label className="settings-label">Phone Number</label>
-                                    <input className="input settings-input" type="tel" defaultValue="+1 (555) 123-4567" />
+                                    <input
+                                        className="input settings-input"
+                                        type="email"
+                                        value={userData.email}
+                                        onChange={(e) => setUserData({ ...userData, email: e.target.value })}
+                                    />
                                 </div>
                                 <button
                                     className={`btn btn-primary settings-save-btn ${saved ? 'saved' : ''}`}
@@ -113,6 +135,18 @@ export default function Settings() {
                                 </button>
                             </div>
 
+                            <div className="settings-form" style={{ marginTop: '32px', borderTop: '1px solid var(--border)', paddingTop: '24px' }}>
+                                <div className="settings-danger-row">
+                                    <div>
+                                        <p className="settings-field-label">Export Data</p>
+                                        <p className="settings-field-sub">Download your transactions and budgets as JSON.</p>
+                                    </div>
+                                    <button className="btn btn-ghost" onClick={handleExport} style={{ border: '1px solid var(--border)', borderRadius: 'var(--r-full)', fontSize: '0.8rem', fontWeight: 600, padding: '8px 18px', display: 'flex', gap: 6, alignItems: 'center' }}>
+                                        <Download size={13} /> Export
+                                    </button>
+                                </div>
+                            </div>
+
                             {/* Danger zone */}
                             <div className="settings-danger-zone">
                                 <p className="settings-section-title" style={{ color: 'var(--red)', borderColor: 'var(--red-light)' }}>
@@ -120,10 +154,10 @@ export default function Settings() {
                                 </p>
                                 <div className="settings-danger-row">
                                     <div>
-                                        <p className="settings-field-label">Delete Account</p>
-                                        <p className="settings-field-sub">Permanently delete your account and all data</p>
+                                        <p className="settings-field-label">Wipe Local Data</p>
+                                        <p className="settings-field-sub">Permanently delete your account and all financial data</p>
                                     </div>
-                                    <button className="btn" style={{ background: 'var(--red-light)', color: 'var(--red)', border: '1.5px solid var(--red)', borderRadius: 'var(--r-full)', fontSize: '0.8rem', fontWeight: 700, padding: '8px 18px' }}>
+                                    <button onClick={handleWipe} className="btn" style={{ background: 'var(--red-light)', color: 'var(--red)', border: '1.5px solid var(--red)', borderRadius: 'var(--r-full)', fontSize: '0.8rem', fontWeight: 700, padding: '8px 18px' }}>
                                         <Trash2 size={13} /> Delete
                                     </button>
                                 </div>
@@ -157,8 +191,26 @@ export default function Settings() {
                     {active === 'prefs' && (
                         <div>
                             <p className="settings-section-title">Display Preferences</p>
+
+                            <div className="settings-select-row">
+                                <div><p className="settings-field-label">Theme</p></div>
+                                <select className="input settings-select" value={theme} onChange={(e) => setTheme(e.target.value)}>
+                                    <option value="light">Light Mode</option>
+                                    <option value="dark">Dark Mode</option>
+                                </select>
+                            </div>
+
+                            <div className="settings-select-row">
+                                <div><p className="settings-field-label">Currency</p></div>
+                                <select className="input settings-select" value={currency} onChange={(e) => setCurrency(e.target.value)}>
+                                    <option value="USD">USD ($)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                    <option value="CAD">CAD ($)</option>
+                                </select>
+                            </div>
+
                             {[
-                                { label: 'Currency', options: ['USD ($)', 'EUR (€)', 'GBP (£)', 'CAD ($)'] },
                                 { label: 'Language', options: ['English', 'Spanish', 'French', 'German'] },
                                 { label: 'Date Format', options: ['MM/DD/YYYY', 'DD/MM/YYYY', 'YYYY-MM-DD'] },
                                 { label: 'Week Starts', options: ['Sunday', 'Monday'] },

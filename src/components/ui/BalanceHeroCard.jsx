@@ -85,9 +85,6 @@ export default function BalanceHeroCard({
                         <span>Total Balance</span>
                     </div>
                 </div>
-                <div className="hero-logo-mark">
-                    <img src="/logo.png" alt="" aria-hidden="true" />
-                </div>
             </div>
 
             {/* Balance */}

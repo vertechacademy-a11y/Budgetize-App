@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
+import { triggerHaptic } from '../utils/haptics';
 
 const ToastContext = createContext(null);
 
@@ -20,6 +21,12 @@ export function ToastProvider({ children }) {
     const toast = useCallback((message, type = 'info', title = '', duration = 3500) => {
         const id = ++idRef.current;
         setToasts((prev) => [...prev, { id, message, type, title, duration }]);
+
+        // Phase 5: Haptic Feedback
+        if (type === 'success') triggerHaptic('success');
+        else if (type === 'error') triggerHaptic('error');
+        else triggerHaptic('light');
+
         return id;
     }, []);
 

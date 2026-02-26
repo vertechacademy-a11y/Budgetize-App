@@ -1,5 +1,5 @@
 import './Sidebar.css';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import {
     LayoutDashboard, Target, ArrowLeftRight, Wallet,
     BarChart3, Settings, LogOut, TrendingUp
@@ -14,16 +14,20 @@ const navItems = [
     { to: '/settings', icon: Settings, label: 'Settings' },
 ];
 
+import { useData } from '../../context/DataContext';
+
 export default function Sidebar() {
+    const { userData } = useData();
+
     return (
         <aside className="sidebar">
             {/* Logo */}
-            <div className="sidebar-logo">
+            <Link to="/" className="sidebar-logo" style={{ textDecoration: 'none' }}>
                 <div className="sidebar-logo-img-wrap">
                     <img src="/logo.png" alt="Budgetize" className="sidebar-logo-img" />
                 </div>
                 <span className="sidebar-logo-text">Budgetize</span>
-            </div>
+            </Link>
 
             {/* Nav */}
             <nav className="sidebar-nav" role="navigation" aria-label="Main navigation">
@@ -60,11 +64,13 @@ export default function Sidebar() {
                 {/* User */}
                 <div className="sidebar-user">
                     <div className="sidebar-avatar-wrap">
-                        <div className="sidebar-avatar">AJ</div>
+                        <div className="sidebar-avatar">
+                            {userData?.name ? userData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'U'}
+                        </div>
                     </div>
                     <div className="sidebar-user-info">
-                        <p className="sidebar-user-name">Alex Johnson</p>
-                        <p className="sidebar-user-email">alex@budgetize.app</p>
+                        <p className="sidebar-user-name">{userData?.name || 'User'}</p>
+                        <p className="sidebar-user-email">{userData?.email || ''}</p>
                     </div>
                     <button className="sidebar-logout" title="Sign out" aria-label="Sign out">
                         <LogOut size={14} strokeWidth={2} />

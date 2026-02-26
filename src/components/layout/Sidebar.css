@@ -29,12 +29,15 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
 }
 
 .sidebar-logo-img {
     width: 34px;
     height: 34px;
-    object-fit: contain;
+    object-fit: cover;
+    border-radius: 50%;
     filter: drop-shadow(0 2px 8px rgba(46, 204, 113, 0.3));
 }
 

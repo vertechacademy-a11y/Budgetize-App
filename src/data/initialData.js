@@ -66,22 +66,21 @@ export const initialCategories = [
     { id: 'other', name: 'Other', emoji: '📦', icon: 'more-horizontal', color: '#9AABB9', bgColor: '#F0F5FB' },
 ];
 
-
 export const initialTransactions = [
     // Feb 2025
     { id: 'tx-1', date: '2025-02-25', name: 'Whole Foods Market', category: 'food', amount: -87.34, account: 1, note: 'Weekly groceries' }, // name changed from merchant to align with earlier mock logic
-    { id: 'tx-2', date: '2025-02-24', name: 'Netflix', category: 'subscriptions', amount: -17.99, account: 1 },
+    { id: 'tx-2', date: '2025-02-24', name: 'Netflix', category: 'subscriptions', amount: -17.99, account: 1, isRecurring: true, recurringFrequency: 'monthly' },
     { id: 'tx-3', date: '2025-02-24', name: 'Shell Gas Station', category: 'transport', amount: -52.00, account: 1 },
     { id: 'tx-4', date: '2025-02-23', name: 'Chipotle', category: 'food', amount: -13.75, account: 1 },
-    { id: 'tx-5', date: '2025-02-22', name: 'Spotify Premium', category: 'subscriptions', amount: -10.99, account: 1 },
-    { id: 'tx-6', date: '2025-02-21', name: 'Salary Deposit', category: 'income', amount: 4200.00, account: 1, note: 'Monthly salary' },
+    { id: 'tx-5', date: '2025-02-22', name: 'Spotify Premium', category: 'subscriptions', amount: -10.99, account: 1, isRecurring: true, recurringFrequency: 'yearly' },
+    { id: 'tx-6', date: '2025-02-21', name: 'Salary Deposit', category: 'income', amount: 4200.00, account: 1, note: 'Monthly salary', isRecurring: true, recurringFrequency: 'bi-weekly' },
     { id: 'tx-7', date: '2025-02-20', name: 'Amazon', category: 'shopping', amount: -134.50, account: 3 },
     { id: 'tx-8', date: '2025-02-19', name: 'Planet Fitness', category: 'health', amount: -24.99, account: 1 },
     { id: 'tx-9', date: '2025-02-18', name: 'Uber', category: 'transport', amount: -18.40, account: 1 },
     { id: 'tx-10', date: '2025-02-17', name: 'Starbucks', category: 'food', amount: -6.80, account: 1 },
     { id: 'tx-11', date: '2025-02-16', name: 'CVS Pharmacy', category: 'health', amount: -32.10, account: 1 },
-    { id: 'tx-12', date: '2025-02-15', name: 'Rent Payment', category: 'housing', amount: -1800.00, account: 1, note: 'Monthly rent' },
-    { id: 'tx-13', date: '2025-02-14', name: 'Apple Music', category: 'subscriptions', amount: -10.99, account: 1 },
+    { id: 'tx-12', date: '2025-02-15', name: 'Rent Payment', category: 'housing', amount: -1800.00, account: 1, note: 'Monthly rent', isRecurring: true, recurringFrequency: 'monthly' },
+    { id: 'tx-13', date: '2025-02-14', name: 'Apple Music', category: 'subscriptions', amount: -10.99, account: 1, isRecurring: true, recurringFrequency: 'monthly' },
     { id: 'tx-14', date: '2025-02-13', name: 'Trader Joe\'s', category: 'food', amount: -65.20, account: 1 },
     { id: 'tx-15', date: '2025-02-12', name: 'Freelance Payment', category: 'income', amount: 800.00, account: 1, note: 'Side project' },
     // more data omitted for brevity but keeping enough to have a good view

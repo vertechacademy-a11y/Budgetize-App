@@ -1,8 +1,10 @@
 import './MobileHeader.css';
 import { Menu, Bell, Settings } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useToast } from '../../context/ToastContext';
 
 export default function MobileHeader() {
+    const { toast } = useToast();
     return (
         <header className="mobile-header">
             {/* Logo */}
@@ -13,7 +15,11 @@ export default function MobileHeader() {
 
             {/* Actions */}
             <div className="mobile-header-actions">
-                <button className="mobile-header-btn" aria-label="Notifications">
+                <button
+                    className="mobile-header-btn"
+                    aria-label="Notifications"
+                    onClick={() => toast('You\'re all caught up!', 'success')}
+                >
                     <Bell size={18} strokeWidth={1.8} />
                     <span className="mobile-header-dot" />
                 </button>

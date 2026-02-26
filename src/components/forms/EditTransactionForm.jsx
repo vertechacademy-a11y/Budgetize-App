@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { TrendingDown, TrendingUp, ChevronDown, Check, Trash2, AlertTriangle } from 'lucide-react';
+import { TrendingDown, TrendingUp, ChevronDown, Check, Trash2, AlertTriangle, Repeat } from 'lucide-react';
 import FormField from '../ui/FormField';
 import CategorySelect from '../ui/CategorySelect';
 import { useData } from '../../context/DataContext';
@@ -39,6 +39,8 @@ export default function EditTransactionForm({ transaction: tx, onClose }) {
     const [date, setDate] = useState(tx.date || '');
     const [account, setAccount] = useState(tx.account ? String(tx.account) : (accounts[0]?.id ? String(accounts[0].id) : ''));
     const [note, setNote] = useState(tx.note || '');
+    const [isRecurring, setIsRecurring] = useState(tx.isRecurring || false);
+    const [recurringFrequency, setRecurringFrequency] = useState(tx.recurringFrequency || 'monthly');
 
     const [touched, setTouched] = useState({});
     const [loading, setLoading] = useState(false);
@@ -65,6 +67,8 @@ export default function EditTransactionForm({ transaction: tx, onClose }) {
             account: account ? Number(account) : undefined,
             note: note.trim() || undefined,
             type,
+            isRecurring,
+            recurringFrequency: isRecurring ? recurringFrequency : null,
         });
 
         setLoading(false);
@@ -176,6 +180,48 @@ export default function EditTransactionForm({ transaction: tx, onClose }) {
                     <input className="form-input" type="text" placeholder="Add a note…"
                         value={note} onChange={e => setNote(e.target.value)} maxLength={120} />
                 </FormField>
+            </div>
+
+            {/* ── Recurring Toggle ── */}
+            <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px 16px', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', border: '1px solid var(--border)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <div style={{ width: 32, height: 32, borderRadius: 8, background: 'var(--blue-light)', color: 'var(--blue)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <Repeat size={16} strokeWidth={2.5} />
+                        </div>
+                        <div>
+                            <p style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text)' }}>Recurring Transaction</p>
+                            <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Repeat this automatically</p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        className={`toggle ${isRecurring ? 'on' : ''}`}
+                        onClick={() => setIsRecurring(!isRecurring)}
+                        role="switch"
+                        aria-checked={isRecurring}
+                    >
+                        <span className="toggle-thumb" />
+                    </button>
+                </div>
+                {isRecurring && (
+                    <div className="form-group" style={{ marginTop: 8 }}>
+                        <label className="form-label" style={{ fontSize: '0.75rem', marginBottom: 4 }}>Frequency</label>
+                        <select
+                            className="form-input"
+                            value={recurringFrequency}
+                            onChange={(e) => setRecurringFrequency(e.target.value)}
+                            style={{ height: '36px', fontSize: '0.9rem', padding: '0 10px' }}
+                        >
+                            <option value="weekly">Weekly</option>
+                            <option value="bi-weekly">Bi-weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="every-2-months">Every 2 months</option>
+                            <option value="quarterly">Quarterly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+                )}
             </div>
 
             {/* Actions row: Delete (left) + Cancel / Save (right) */}

@@ -1,0 +1,20 @@
+/* ─── Skeleton Loader ─── */
+.skeleton-loader {
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(20, 40, 70, 0.03) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    background-color: var(--surface-2);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.5s infinite linear;
+}
+
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}

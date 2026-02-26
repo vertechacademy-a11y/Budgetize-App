@@ -106,6 +106,18 @@
     color: var(--text-muted);
 }
 
+.tx-recurring-badge {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--blue-light);
+    padding: 2px 6px;
+    border-radius: var(--r-full);
+}
+
 /* Amount */
 .tx-amount-col {
     display: flex;
@@ -230,16 +242,48 @@
     transform: scale(1.1);
 }
 
-/* On mobile: always show actions */
+/* On mobile: hide desktop actions, enable swipe-to-delete */
 @media (max-width: 768px) {
     .tx-actions {
-        opacity: 1;
-        transform: translateX(0);
-        pointer-events: all;
+        display: none;
     }
+}
 
-    .tx-action-btn {
-        width: 34px;
-        height: 34px;
-    }
+/* ─── Swipe-to-Delete (Mobile) ──── */
+.tx-row-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.tx-swipe-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: var(--sp-6);
+    z-index: 0;
+}
+
+.tx-swipe-delete-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+}
+
+.tx-row {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    /* crucial for covering bg */
 }

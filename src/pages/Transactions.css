@@ -1,5 +1,9 @@
 /* ─── Transactions Page ─── */
 .tx-search-wrap {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
     max-width: 480px;
     margin-bottom: var(--sp-5);
 }
@@ -42,6 +46,8 @@
     transition: all var(--ease);
     box-shadow: var(--shadow-sm);
     cursor: pointer;
+    flex-shrink: 0;
+    /* Ensures chips don't squish on mobile */
 }
 
 .tx-filter-chip:hover {
